@@ -1,0 +1,62 @@
+{
+  "id": "jiangnan-mist-dark",
+  "label": "Jiangnan Mist",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1d1d18",
+    "foreground": "#f2eee5",
+    "primary": "#e4ba6c",
+    "primaryForeground": "#19150d",
+    "codeForeground": "#f2a2b4",
+    "sidebar": "#151511",
+    "card": "#26251f",
+    "homeGlow": "#e4ba6c28",
+    "border": "#dfd6c020",
+    "cardBorder": "#dfd6c02c",
+    "link": "#98cf9e",
+    "success": "#84c994",
+    "warning": "#ebb963",
+    "error": "#ef8282",
+    "sidebarStrong": "#0f0f0c",
+    "cardStrong": "#2f2e26",
+    "borderStrong": "#e8dfc942",
+    "cardBorderStrong": "#e8dfc952"
+  },
+  "syntax": {
+    "comment": "#99978b",
+    "punctuation": "#b5b2a6",
+    "property": "#98cf9e",
+    "deleted": "#ef8282",
+    "inserted": "#84c994",
+    "tag": "#f2a2b4",
+    "constant": "#ebb963",
+    "number": "#f0c475",
+    "string": "#98cf9e",
+    "attrName": "#ebb963",
+    "builtin": "#e4ba6c",
+    "operator": "#d1cdc0",
+    "variable": "#f2eee5",
+    "attrValue": "#98cf9e",
+    "keyword": "#f2a2b4",
+    "function": "#e4ba6c",
+    "className": "#d9cca6",
+    "regex": "#dca2cc"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/jiangnan-mist-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/jiangnan-mist-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.46
+    },
+    "chatColumn": {
+      "src": "assets/veil-jiangnan-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
