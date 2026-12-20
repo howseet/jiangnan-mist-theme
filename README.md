@@ -6,45 +6,13 @@ Composed with multi-layered ongoing mountains (*层峦叠嶂*), waterside pavili
 
 ---
 
-## Theme Showcase
+## Antigravity Theme Showcase
 
 ### Dark Mode — Pine-Soot Ink & Antique Gold (*黑宣金墨*, no blue shift)
-![Jiangnan Mist Dark Showcase](docs/showcase-dark.png)
+![Jiangnan Mist Dark in Antigravity](docs/showcase-dark.png)
 
 ### Light Mode — *Xuan* Rice Paper & Celadon Ink (*青绿水墨*)
-![Jiangnan Mist Light Showcase](docs/showcase-light.png)
-
----
-
-## 4K Desktop Wallpapers (16:9)
-
-<table>
-  <tr>
-    <th align="center">Dark (4K)</th>
-    <th align="center">Light (4K)</th>
-  </tr>
-  <tr>
-    <td><img src="wallpapers/desktop/jiangnan-mist-dark-4k.jpg" alt="Jiangnan Mist Dark 4K Desktop Wallpaper" /></td>
-    <td><img src="wallpapers/desktop/jiangnan-mist-light-4k.jpg" alt="Jiangnan Mist Light 4K Desktop Wallpaper" /></td>
-  </tr>
-</table>
-
----
-
-## Poco X6 Pro Portrait Wallpapers (`1220 × 2712`, 20:9)
-
-Composed with open upper sky for the HyperOS lock-screen clock, soaring swallows, multi-layered mountains, pavilions, weeping willows, cherry blossoms, and Kohaku & golden koi swimming in the lower pond.
-
-<table>
-  <tr>
-    <th align="center">Dark (1220 × 2712)</th>
-    <th align="center">Light (1220 × 2712)</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="wallpapers/poco-x6-pro/poco-x6-pro-jiangnan-mist-dark.png" alt="Jiangnan Mist Dark Poco X6 Pro Wallpaper" width="300" /></td>
-    <td align="center"><img src="wallpapers/poco-x6-pro/poco-x6-pro-jiangnan-mist-light.png" alt="Jiangnan Mist Light Poco X6 Pro Wallpaper" width="300" /></td>
-  </tr>
-</table>
+![Jiangnan Mist Light in Antigravity](docs/showcase-light.png)
 
 ---
 
