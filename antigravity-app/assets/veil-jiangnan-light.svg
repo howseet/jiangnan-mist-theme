@@ -63,9 +63,9 @@
   <!-- Feathered reading-column veil -->
   <rect x="0" y="0" width="100%" height="100%" fill="url(#veil)" />
 
-  <!-- Fixed 1:1 CSS-pixel anchor at 3x crisp integer pixel scale on top of composer -->
+  <!-- Fixed 1:1 CSS-pixel anchor at 3x crisp integer pixel scale standing directly on composer top rim -->
   <svg x="100%" y="100%" overflow="visible" shape-rendering="crispEdges" aria-hidden="true">
-    <g transform="translate(-246, -242) scale(3)">
+    <g transform="translate(-246, -227) scale(3)">
 
       <!-- Matching bead-style winking Pixel Puck with connected fluffy tail -->
       <g class="px-puck">
