@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="veil" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#1d1d18" stop-opacity="0" />
@@ -41,7 +41,7 @@
       49%, 57%, 65%      { transform: scaleX(1.05); opacity: 1; }
     }
 
-    /* Blink every ~4.5s */
+    /* Blink every ~4.6s */
     .px-blink {
       animation: pxBlink 4.6s steps(1, end) infinite;
     }
@@ -137,16 +137,19 @@
     }
   </style>
 
-  <!-- Feathered reading-column veil -->
-  <rect x="0" y="0" width="100" height="100" fill="url(#veil)" />
+  <!-- Feathered reading-column veil (fills 100% of chatColumn at any size) -->
+  <rect x="0" y="0" width="100%" height="100%" fill="url(#veil)" />
 
-  <!-- Crisp pixel-art nested SVG anchored right on top of the chat input box -->
-  <svg x="0" y="71.5" width="96" height="14.6" viewBox="0 0 68 41" preserveAspectRatio="xMaxYMax meet" shape-rendering="crispEdges" aria-hidden="true">
+  <!-- Fixed 1:1 CSS-pixel anchor at bottom-right of chatColumn:
+       Never stretches or glitches on resize; boots sit at -116px from bottom (top edge of composer)
+       and comfortably inside the composer's right corner (-98px from chatColumn right edge). -->
+  <svg x="100%" y="100%" overflow="visible" shape-rendering="crispEdges" aria-hidden="true">
+    <g transform="translate(-206, -194) scale(2)">
 
-    <!-- Pixel Puck floating beside Emilia -->
-    <g class="px-puck">
-      <g class="px-puck-tail">
-        <rect x="12" y="23" width="2" height="1" fill="#1c1826" />
+      <!-- Pixel Puck floating beside Emilia -->
+      <g class="px-puck">
+        <g class="px-puck-tail">
+          <rect x="12" y="23" width="2" height="1" fill="#1c1826" />
         <rect x="11" y="24" width="1" height="1" fill="#1c1826" />
         <rect x="12" y="24" width="2" height="1" fill="#d5dae6" />
         <rect x="14" y="24" width="1" height="1" fill="#1c1826" />
@@ -157,8 +160,8 @@
         <rect x="13" y="26" width="1" height="1" fill="#d5dae6" />
         <rect x="14" y="26" width="1" height="1" fill="#1c1826" />
         <rect x="13" y="27" width="2" height="1" fill="#1c1826" />
-      </g>
-      <rect x="15" y="16" width="2" height="1" fill="#1c1826" />
+        </g>
+        <rect x="15" y="16" width="2" height="1" fill="#1c1826" />
         <rect x="24" y="16" width="2" height="1" fill="#1c1826" />
         <rect x="14" y="17" width="1" height="1" fill="#1c1826" />
         <rect x="15" y="17" width="1" height="1" fill="#f4b4c4" />
@@ -227,17 +230,17 @@
         <rect x="19" y="27" width="3" height="1" fill="#d5dae6" />
         <rect x="22" y="27" width="2" height="1" fill="#1c1826" />
         <rect x="19" y="28" width="3" height="1" fill="#1c1826" />
-      <!-- Tiny 1px floating ice motes near Puck -->
-      <rect class="px-spark-1" x="8" y="14" width="1" height="1" fill="#9ee2ff" />
-      <rect class="px-spark-2" x="28" y="13" width="1" height="1" fill="#cfa8ff" />
-    </g>
+        <!-- Tiny 1px floating ice motes near Puck -->
+        <rect class="px-spark-1" x="8" y="14" width="1" height="1" fill="#9ee2ff" />
+        <rect class="px-spark-2" x="28" y="13" width="1" height="1" fill="#cfa8ff" />
+      </g>
 
-    <!-- Soft pixel ground shadow on composer rim -->
-    <rect class="px-shadow" x="38" y="39" width="14" height="1" fill="rgba(0,0,0,0.40)" />
+      <!-- Soft pixel ground shadow on composer rim -->
+      <rect class="px-shadow" x="38" y="39" width="14" height="1" fill="rgba(0,0,0,0.40)" />
 
-    <!-- Pixel Emilia -->
-    <g class="px-em-root">
-      <rect x="41" y="12" width="8" height="1" fill="#1c1826" />
+      <!-- Pixel Emilia -->
+      <g class="px-em-root">
+        <rect x="41" y="12" width="8" height="1" fill="#1c1826" />
         <rect x="39" y="13" width="2" height="1" fill="#1c1826" />
         <rect x="41" y="13" width="8" height="1" fill="#f3f1f8" />
         <rect x="49" y="13" width="2" height="1" fill="#1c1826" />
@@ -435,17 +438,17 @@
         <rect x="41" y="38" width="2" height="1" fill="#1c1826" />
         <rect x="46" y="38" width="2" height="1" fill="#1c1826" />
 
-      <!-- Natural 1-frame eye blink overlay -->
-      <g class="px-blink">
-        <rect x="40" y="21" width="3" height="2" fill="#fff0e8" />
-        <rect x="40" y="23" width="3" height="1" fill="#1c1826" />
-        <rect x="46" y="21" width="3" height="2" fill="#fff0e8" />
-        <rect x="46" y="23" width="3" height="1" fill="#1c1826" />
-      </g>
+        <!-- Natural 1-frame eye blink overlay -->
+        <g class="px-blink">
+          <rect x="40" y="21" width="3" height="2" fill="#fff0e8" />
+          <rect x="40" y="23" width="3" height="1" fill="#1c1826" />
+          <rect x="46" y="21" width="3" height="2" fill="#fff0e8" />
+          <rect x="46" y="23" width="3" height="1" fill="#1c1826" />
+        </g>
 
-      <!-- Happy ^ ^ eyes during bouncy jumps -->
-      <g class="px-happy">
-        <rect x="40" y="21" width="10" height="1" fill="#fff0e8" />
+        <!-- Happy ^ ^ eyes during bouncy jumps -->
+        <g class="px-happy">
+          <rect x="40" y="21" width="10" height="1" fill="#fff0e8" />
         <rect x="40" y="22" width="1" height="1" fill="#fff0e8" />
         <rect x="41" y="22" width="2" height="1" fill="#1c1826" />
         <rect x="43" y="22" width="4" height="1" fill="#fff0e8" />
@@ -458,13 +461,13 @@
         <rect x="46" y="23" width="1" height="1" fill="#1c1826" />
         <rect x="47" y="23" width="2" height="1" fill="#fff0e8" />
         <rect x="49" y="23" width="1" height="1" fill="#1c1826" />
-      </g>
+        </g>
 
-      <!-- Phase 1: Pixel laptop + rhythmic tapping hands -->
-      <g class="px-laptop">
-        <rect class="px-tap-l" x="41" y="28" width="2" height="2" fill="#fff0e8" />
-        <rect class="px-tap-r" x="47" y="28" width="2" height="2" fill="#fff0e8" />
-        <rect x="40" y="29" width="10" height="1" fill="#1c1826" />
+        <!-- Phase 1: Pixel laptop + rhythmic tapping hands -->
+        <g class="px-laptop">
+          <rect class="px-tap-l" x="41" y="28" width="2" height="2" fill="#fff0e8" />
+          <rect class="px-tap-r" x="47" y="28" width="2" height="2" fill="#fff0e8" />
+          <rect x="40" y="29" width="10" height="1" fill="#1c1826" />
         <rect x="39" y="30" width="1" height="1" fill="#1c1826" />
         <rect x="40" y="30" width="10" height="1" fill="#c8b8eb" />
         <rect x="50" y="30" width="1" height="1" fill="#1c1826" />
@@ -490,13 +493,13 @@
         <rect x="40" y="35" width="10" height="1" fill="#6d618a" />
         <rect x="50" y="35" width="1" height="1" fill="#1c1826" />
         <rect x="40" y="36" width="10" height="1" fill="#1c1826" />
-        <rect class="px-spark-1" x="44" y="26" width="1" height="1" fill="#9ee2ff" />
-        <rect class="px-spark-2" x="46" y="25" width="1" height="1" fill="#cfa8ff" />
-      </g>
+          <rect class="px-spark-1" x="44" y="26" width="1" height="1" fill="#9ee2ff" />
+          <rect class="px-spark-2" x="46" y="25" width="1" height="1" fill="#cfa8ff" />
+        </g>
 
-      <!-- Phase 2: Raised arms during bouncy jumps -->
-      <g class="px-jump-arms">
-        <rect x="35" y="26" width="2" height="1" fill="#1c1826" />
+        <!-- Phase 2: Raised arms during bouncy jumps -->
+        <g class="px-jump-arms">
+          <rect x="35" y="26" width="2" height="1" fill="#1c1826" />
         <rect x="34" y="27" width="1" height="1" fill="#1c1826" />
         <rect x="35" y="27" width="2" height="1" fill="#fff0e8" />
         <rect x="37" y="27" width="1" height="1" fill="#1c1826" />
@@ -506,7 +509,7 @@
         <rect x="35" y="29" width="1" height="1" fill="#1c1826" />
         <rect x="36" y="29" width="1" height="1" fill="#624ab8" />
         <rect x="37" y="29" width="1" height="1" fill="#1c1826" />
-        <rect x="53" y="26" width="2" height="1" fill="#1c1826" />
+          <rect x="53" y="26" width="2" height="1" fill="#1c1826" />
         <rect x="52" y="27" width="1" height="1" fill="#1c1826" />
         <rect x="53" y="27" width="2" height="1" fill="#fff0e8" />
         <rect x="55" y="27" width="1" height="1" fill="#1c1826" />
@@ -516,12 +519,12 @@
         <rect x="52" y="29" width="1" height="1" fill="#1c1826" />
         <rect x="53" y="29" width="1" height="1" fill="#624ab8" />
         <rect x="54" y="29" width="1" height="1" fill="#1c1826" />
-      </g>
+        </g>
 
-      <!-- Phase 3: Waving + pixel ice crystals -->
-      <g class="px-magic">
-        <g class="px-wave">
-          <rect x="54" y="25" width="2" height="1" fill="#1c1826" />
+        <!-- Phase 3: Waving + pixel ice crystals -->
+        <g class="px-magic">
+          <g class="px-wave">
+            <rect x="54" y="25" width="2" height="1" fill="#1c1826" />
         <rect x="53" y="26" width="1" height="1" fill="#1c1826" />
         <rect x="54" y="26" width="2" height="1" fill="#fff0e8" />
         <rect x="52" y="27" width="1" height="1" fill="#1c1826" />
@@ -530,15 +533,16 @@
         <rect x="52" y="28" width="1" height="1" fill="#1c1826" />
         <rect x="53" y="28" width="1" height="1" fill="#624ab8" />
         <rect x="54" y="28" width="1" height="1" fill="#1c1826" />
-        </g>
-        <!-- Pixel '+' ice crystal sparkles -->
-        <g class="px-spark-1">
-          <rect x="59" y="18" width="1" height="3" fill="#9ee2ff" />
-          <rect x="58" y="19" width="3" height="1" fill="#9ee2ff" />
-        </g>
-        <g class="px-spark-2">
-          <rect x="63" y="23" width="1" height="3" fill="#cfa8ff" />
-          <rect x="62" y="24" width="3" height="1" fill="#cfa8ff" />
+          </g>
+          <!-- Pixel '+' ice crystal sparkles -->
+          <g class="px-spark-1">
+            <rect x="59" y="18" width="1" height="3" fill="#9ee2ff" />
+            <rect x="58" y="19" width="3" height="1" fill="#9ee2ff" />
+          </g>
+          <g class="px-spark-2">
+            <rect x="63" y="23" width="1" height="3" fill="#cfa8ff" />
+            <rect x="62" y="24" width="3" height="1" fill="#cfa8ff" />
+          </g>
         </g>
       </g>
     </g>
