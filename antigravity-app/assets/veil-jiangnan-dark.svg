@@ -11,36 +11,10 @@
   </defs>
 
   <style>
-    /* 24s cycle:
-       0-36%  : Typing on pixel laptop
-       36-68% : Bouncy happy pixel jumps
-       68-100%: Cute idle standing on composer with twinkling sparkles
+    /* Calm 18s cycle (no bouncing):
+       0-55%  : Typing on pixel laptop
+       55-100%: Calm idle standing on composer with natural eye blinking
     */
-    .px-em-root {
-      transform-origin: 43px 42px;
-      animation: pxJumpCycle 24s steps(24, end) infinite;
-    }
-    @keyframes pxJumpCycle {
-      0%, 36%   { transform: translateY(0px); }
-      39%       { transform: translateY(1px); }
-      43%       { transform: translateY(-6px); }
-      47%       { transform: translateY(1px); }
-      51%       { transform: translateY(-7px); }
-      55%       { transform: translateY(1px); }
-      59%       { transform: translateY(-5px); }
-      63%, 100% { transform: translateY(0px); }
-    }
-
-    .px-shadow {
-      transform-origin: 43px 42px;
-      animation: pxShadow 24s linear infinite;
-    }
-    @keyframes pxShadow {
-      0%, 36%, 65%, 100% { transform: scaleX(1); opacity: 1; }
-      43%, 51%, 59%      { transform: scaleX(0.65); opacity: 0.45; }
-      47%, 55%, 63%      { transform: scaleX(1.06); opacity: 1; }
-    }
-
     .px-blink {
       animation: pxBlink 4.6s steps(1, end) infinite;
     }
@@ -49,21 +23,12 @@
       94%, 98%      { opacity: 1; }
     }
 
-    .px-happy {
-      animation: showHappy 24s steps(1, end) infinite;
-    }
-    @keyframes showHappy {
-      0%, 37%   { opacity: 0; }
-      38%, 65%  { opacity: 1; }
-      66%, 100% { opacity: 0; }
-    }
-
     .px-laptop {
-      animation: showLaptop 24s steps(1, end) infinite;
+      animation: showLaptop 18s steps(1, end) infinite;
     }
     @keyframes showLaptop {
-      0%, 35%   { opacity: 1; }
-      36%, 99%  { opacity: 0; }
+      0%, 54%   { opacity: 1; }
+      55%, 99%  { opacity: 0; }
       100%      { opacity: 1; }
     }
     .px-tap-l { animation: tapPx 0.34s steps(2, end) infinite; }
@@ -71,15 +36,6 @@
     @keyframes tapPx {
       0%, 100% { transform: translateY(0px); }
       50%      { transform: translateY(-1px); }
-    }
-
-    .px-jump-arms {
-      animation: showJumpArms 24s steps(1, end) infinite;
-    }
-    @keyframes showJumpArms {
-      0%, 37%   { opacity: 0; }
-      38%, 65%  { opacity: 1; }
-      66%, 100% { opacity: 0; }
     }
 
     .px-spark-1 { animation: sparkPx 2.2s steps(4, end) infinite; }
@@ -96,19 +52,11 @@
       0%, 100% { transform: translate(0px, 0px); }
       50%      { transform: translate(1px, -3px); }
     }
-    .px-puck-tail {
-      animation: tailPx 1.4s steps(2, end) infinite;
-    }
-    @keyframes tailPx {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-1px); }
-    }
 
     @media (prefers-reduced-motion: reduce) {
-      .px-em-root, .px-shadow, .px-blink, .px-happy, .px-laptop,
-      .px-tap-l, .px-tap-r, .px-jump-arms, .px-spark-1, .px-spark-2,
-      .px-puck, .px-puck-tail { animation: none !important; }
-      .px-happy, .px-jump-arms, .px-blink, .px-laptop { opacity: 0 !important; }
+      .px-blink, .px-laptop, .px-tap-l, .px-tap-r,
+      .px-spark-1, .px-spark-2, .px-puck { animation: none !important; }
+      .px-blink, .px-laptop { opacity: 0 !important; }
     }
   </style>
 
@@ -119,7 +67,7 @@
   <svg x="100%" y="100%" overflow="visible" shape-rendering="crispEdges" aria-hidden="true">
     <g transform="translate(-246, -242) scale(3)">
 
-      <!-- Matching bead-style winking Pixel Puck floating beside Emilia -->
+      <!-- Matching bead-style winking Pixel Puck with connected fluffy tail -->
       <g class="px-puck">
         <rect x="22" y="14" width="4" height="1" fill="#2d2642" />
           <rect x="20" y="15" width="2" height="1" fill="#2d2642" />
@@ -171,12 +119,16 @@
           <rect x="24" y="21" width="1" height="1" fill="#92d4f7" />
           <rect x="25" y="21" width="1" height="1" fill="#ffffff" />
           <rect x="26" y="21" width="1" height="1" fill="#2d2642" />
+          <rect x="11" y="22" width="2" height="1" fill="#2d2642" />
           <rect x="16" y="22" width="3" height="1" fill="#2d2642" />
           <rect x="19" y="22" width="1" height="1" fill="#eeedf0" />
           <rect x="20" y="22" width="3" height="1" fill="#ffffff" />
           <rect x="23" y="22" width="1" height="1" fill="#2d2642" />
           <rect x="24" y="22" width="3" height="1" fill="#ffffff" />
           <rect x="27" y="22" width="1" height="1" fill="#2d2642" />
+          <rect x="10" y="23" width="1" height="1" fill="#2d2642" />
+          <rect x="11" y="23" width="2" height="1" fill="#ffffff" />
+          <rect x="13" y="23" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="23" width="1" height="1" fill="#2d2642" />
           <rect x="19" y="23" width="1" height="1" fill="#eeedf0" />
           <rect x="20" y="23" width="2" height="1" fill="#ffffff" />
@@ -185,11 +137,19 @@
           <rect x="24" y="23" width="1" height="1" fill="#2d2642" />
           <rect x="25" y="23" width="2" height="1" fill="#ffffff" />
           <rect x="27" y="23" width="1" height="1" fill="#2d2642" />
+          <rect x="9" y="24" width="1" height="1" fill="#2d2642" />
+          <rect x="10" y="24" width="2" height="1" fill="#ffffff" />
+          <rect x="12" y="24" width="1" height="1" fill="#c4c3be" />
+          <rect x="13" y="24" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="24" width="1" height="1" fill="#2d2642" />
           <rect x="19" y="24" width="3" height="1" fill="#ffffff" />
           <rect x="22" y="24" width="1" height="1" fill="#2d2642" />
           <rect x="23" y="24" width="2" height="1" fill="#ffffff" />
           <rect x="25" y="24" width="2" height="1" fill="#2d2642" />
+          <rect x="9" y="25" width="1" height="1" fill="#2d2642" />
+          <rect x="10" y="25" width="1" height="1" fill="#ffffff" />
+          <rect x="11" y="25" width="1" height="1" fill="#c4c3be" />
+          <rect x="12" y="25" width="1" height="1" fill="#2d2642" />
           <rect x="17" y="25" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="25" width="1" height="1" fill="#c4c3be" />
           <rect x="19" y="25" width="1" height="1" fill="#ffffff" />
@@ -197,49 +157,66 @@
           <rect x="22" y="25" width="1" height="1" fill="#ffffff" />
           <rect x="23" y="25" width="2" height="1" fill="#c4c3be" />
           <rect x="25" y="25" width="1" height="1" fill="#2d2642" />
+          <rect x="9" y="26" width="1" height="1" fill="#2d2642" />
+          <rect x="10" y="26" width="1" height="1" fill="#ffffff" />
+          <rect x="11" y="26" width="1" height="1" fill="#c4c3be" />
+          <rect x="12" y="26" width="1" height="1" fill="#2d2642" />
           <rect x="17" y="26" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="26" width="1" height="1" fill="#ffffff" />
           <rect x="19" y="26" width="2" height="1" fill="#c4c3be" />
           <rect x="21" y="26" width="2" height="1" fill="#ffffff" />
           <rect x="23" y="26" width="2" height="1" fill="#2d2642" />
+          <rect x="10" y="27" width="1" height="1" fill="#2d2642" />
+          <rect x="11" y="27" width="1" height="1" fill="#ffffff" />
+          <rect x="12" y="27" width="1" height="1" fill="#c4c3be" />
+          <rect x="13" y="27" width="1" height="1" fill="#2d2642" />
           <rect x="17" y="27" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="27" width="3" height="1" fill="#ffffff" />
           <rect x="21" y="27" width="1" height="1" fill="#2d2642" />
           <rect x="22" y="27" width="2" height="1" fill="#ffffff" />
           <rect x="24" y="27" width="1" height="1" fill="#2d2642" />
+          <rect x="10" y="28" width="1" height="1" fill="#2d2642" />
+          <rect x="11" y="28" width="1" height="1" fill="#c4c3be" />
+          <rect x="12" y="28" width="1" height="1" fill="#ffffff" />
+          <rect x="13" y="28" width="1" height="1" fill="#c4c3be" />
+          <rect x="14" y="28" width="1" height="1" fill="#2d2642" />
           <rect x="17" y="28" width="1" height="1" fill="#2d2642" />
           <rect x="18" y="28" width="1" height="1" fill="#c4c3be" />
           <rect x="19" y="28" width="2" height="1" fill="#ffffff" />
           <rect x="21" y="28" width="2" height="1" fill="#c4c3be" />
           <rect x="23" y="28" width="1" height="1" fill="#ffffff" />
           <rect x="24" y="28" width="1" height="1" fill="#2d2642" />
-          <rect x="16" y="29" width="1" height="1" fill="#2d2642" />
+          <rect x="11" y="29" width="1" height="1" fill="#2d2642" />
+          <rect x="12" y="29" width="1" height="1" fill="#c4c3be" />
+          <rect x="13" y="29" width="1" height="1" fill="#ffffff" />
+          <rect x="14" y="29" width="3" height="1" fill="#2d2642" />
           <rect x="17" y="29" width="8" height="1" fill="#ffffff" />
           <rect x="25" y="29" width="1" height="1" fill="#2d2642" />
-          <rect x="16" y="30" width="1" height="1" fill="#2d2642" />
-          <rect x="17" y="30" width="2" height="1" fill="#ffffff" />
-          <rect x="19" y="30" width="1" height="1" fill="#c4c3be" />
-          <rect x="20" y="30" width="4" height="1" fill="#ffffff" />
-          <rect x="24" y="30" width="1" height="1" fill="#c4c3be" />
-          <rect x="25" y="30" width="1" height="1" fill="#2d2642" />
-          <rect x="17" y="31" width="1" height="1" fill="#2d2642" />
-          <rect x="18" y="31" width="2" height="1" fill="#ffffff" />
-          <rect x="20" y="31" width="1" height="1" fill="#c4c3be" />
-          <rect x="21" y="31" width="3" height="1" fill="#ffffff" />
-          <rect x="24" y="31" width="1" height="1" fill="#2d2642" />
-          <rect x="18" y="32" width="6" height="1" fill="#2d2642" />
+          <rect x="12" y="30" width="2" height="1" fill="#2d2642" />
+          <rect x="14" y="30" width="2" height="1" fill="#c4c3be" />
+          <rect x="16" y="30" width="2" height="1" fill="#ffffff" />
+          <rect x="18" y="30" width="1" height="1" fill="#c4c3be" />
+          <rect x="19" y="30" width="4" height="1" fill="#ffffff" />
+          <rect x="23" y="30" width="1" height="1" fill="#c4c3be" />
+          <rect x="24" y="30" width="1" height="1" fill="#2d2642" />
+          <rect x="14" y="31" width="3" height="1" fill="#2d2642" />
+          <rect x="17" y="31" width="2" height="1" fill="#ffffff" />
+          <rect x="19" y="31" width="1" height="1" fill="#c4c3be" />
+          <rect x="20" y="31" width="3" height="1" fill="#ffffff" />
+          <rect x="23" y="31" width="1" height="1" fill="#2d2642" />
+          <rect x="17" y="32" width="6" height="1" fill="#2d2642" />
         <g class="px-spark-1">
-          <rect x="8" y="14" width="1" height="3" fill="#9ee6ff" />
-          <rect x="7" y="15" width="3" height="1" fill="#9ee6ff" />
+          <rect x="6" y="14" width="1" height="3" fill="#9ee6ff" />
+          <rect x="5" y="15" width="3" height="1" fill="#9ee6ff" />
         </g>
         <rect class="px-spark-2" x="30" y="15" width="1" height="1" fill="#d2b0ff" />
       </g>
 
       <!-- Soft shadow on composer rim -->
-      <rect class="px-shadow" x="37" y="42" width="13" height="1" fill="rgba(0,0,0,0.42)" />
+      <rect x="37" y="42" width="13" height="1" fill="rgba(0,0,0,0.42)" />
 
-      <!-- Exact bead-chart Pixel Emilia -->
-      <g class="px-em-root">
+      <!-- Exact bead-chart Pixel Emilia (calm typing + idle blinking, no bounce) -->
+      <g>
         <rect x="40" y="12" width="7" height="1" fill="#141218" />
           <rect x="38" y="13" width="2" height="1" fill="#141218" />
           <rect x="40" y="13" width="7" height="1" fill="#eeedf0" />
@@ -515,24 +492,7 @@
           <rect x="45" y="25" width="3" height="1" fill="#141218" />
         </g>
 
-        <!-- Happy ^ ^ eyes during jumps -->
-        <g class="px-happy">
-          <rect x="39" y="23" width="9" height="1" fill="#fff4ec" />
-          <rect x="39" y="24" width="1" height="1" fill="#fff4ec" />
-          <rect x="40" y="24" width="2" height="1" fill="#141218" />
-          <rect x="42" y="24" width="3" height="1" fill="#fff4ec" />
-          <rect x="45" y="24" width="2" height="1" fill="#141218" />
-          <rect x="47" y="24" width="1" height="1" fill="#fff4ec" />
-          <rect x="39" y="25" width="1" height="1" fill="#141218" />
-          <rect x="40" y="25" width="2" height="1" fill="#fff4ec" />
-          <rect x="42" y="25" width="1" height="1" fill="#141218" />
-          <rect x="43" y="25" width="1" height="1" fill="#fff4ec" />
-          <rect x="44" y="25" width="1" height="1" fill="#141218" />
-          <rect x="45" y="25" width="2" height="1" fill="#fff4ec" />
-          <rect x="47" y="25" width="1" height="1" fill="#141218" />
-        </g>
-
-        <!-- Phase 1: Pixel laptop + tapping hands -->
+        <!-- Typing on pixel laptop -->
         <g class="px-laptop">
           <rect class="px-tap-l" x="40" y="31" width="2" height="2" fill="#fff4ec" />
           <rect class="px-tap-r" x="45" y="31" width="2" height="2" fill="#fff4ec" />
@@ -563,15 +523,7 @@
           <rect class="px-spark-2" x="45" y="28" width="1" height="1" fill="#d2b0ff" />
         </g>
 
-        <!-- Phase 2: Subtle twinkling pixel stars during happy jumps -->
-        <g class="px-jump-arms">
-          <rect x="31" y="18" width="1" height="3" fill="#9ee6ff" />
-          <rect x="30" y="19" width="3" height="1" fill="#9ee6ff" />
-          <rect x="55" y="22" width="1" height="3" fill="#d2b0ff" />
-          <rect x="54" y="23" width="3" height="1" fill="#d2b0ff" />
-        </g>
-
-        <!-- Subtle twinkling pixel stars (matching reference sheet!) -->
+        <!-- Subtle twinkling pixel star -->
         <g class="px-spark-2">
           <rect x="57" y="16" width="1" height="3" fill="#d2b0ff" />
           <rect x="56" y="17" width="3" height="1" fill="#d2b0ff" />
